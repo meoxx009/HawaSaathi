@@ -143,16 +143,23 @@ export function getServerConfig(): ServerConfig {
     warnings.push('UNSUPPORTED_GENAI_PROVIDER');
   }
 
-  const rawGenaiCandidate =
-    process.env.GENAI_API_KEY ||
-    process.env.GEMINI_API_KEY ||
-    process.env.GOOGLE_API_KEY;
-  const genaiKeyValid = isConfiguredSecretValue(rawGenaiCandidate);
-  const genaiApiKey =
-    genaiKeyValid && rawGenaiCandidate ? rawGenaiCandidate.trim() : null;
-  if (rawGenaiCandidate && rawGenaiCandidate.trim().length > 0 && !genaiKeyValid) {
-    const lower = rawGenaiCandidate.trim().toLowerCase();
-    if (!PLACEHOLDER_PREFIXES.some((p) => lower.startsWith(p))) {
+  const genaiCandidates = [
+    process.env.GENAI_API_KEY,
+    process.env.GEMINI_API_KEY,
+    process.env.GOOGLE_API_KEY,
+  ];
+  const validGenaiCandidate = genaiCandidates.find((val) =>
+    isConfiguredSecretValue(val)
+  );
+  const genaiApiKey = validGenaiCandidate ? validGenaiCandidate.trim() : null;
+  if (!genaiApiKey) {
+    const hasMalformedNonPlaceholder = genaiCandidates.some((raw) => {
+      if (!raw || raw.trim().length === 0) return false;
+      const lower = raw.trim().toLowerCase();
+      if (PLACEHOLDER_EXACT.has(lower)) return false;
+      return !PLACEHOLDER_PREFIXES.some((p) => lower.startsWith(p));
+    });
+    if (hasMalformedNonPlaceholder) {
       warnings.push('INVALID_GENAI_API_KEY');
     }
   }

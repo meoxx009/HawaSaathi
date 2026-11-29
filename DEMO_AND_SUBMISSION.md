@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-11-29  
 **Build Tooling:** Engineered and verified using **Google Antigravity** with Next.js `16.4.6` (App Router, Turbopack), React `19.3.0`, TypeScript `5`, Tailwind CSS `v4`, Vitest + React Testing Library, and `@google/genai`.  
-**Preview Verified Locally:** `http://localhost:3012` (**NOT YET DEPLOYED to a public cloud URL** — see [`DEPLOYMENT_READINESS.md`](DEPLOYMENT_READINESS.md)).
+**Live Deployment:** [https://hawasaathi-one.vercel.app/](https://hawasaathi-one.vercel.app/) (Vercel SSR production deployment + GitHub Actions CI via [`.github/workflows/ci.yml`](.github/workflows/ci.yml); see [`DEPLOYMENT_READINESS.md`](DEPLOYMENT_READINESS.md)).
 
 ---
 
@@ -56,7 +56,7 @@
 3. Show mobile responsive widths (`360px` / `320px`) with fixed bottom **Mobile Primary** nav bar, zero horizontal overflow, `Tab` Skip link (`focus:not-sr-only`), and polite `aria-live` announcements.
 
 ### Step 7 — Tests, Security Proof & Remaining Limitations (~25s)
-1. Point to [`TEST_EXECUTION_RECORD.md`](TEST_EXECUTION_RECORD.md) & [`AI_EVAL_RECORD.md`](AI_EVAL_RECORD.md): **`10/10` test files / `112/112` Vitest tests passed**, `0` lint/TS/`npm audit` vulnerabilities, `next build` passed, and `SourceMapsInStatic=0`, `BundleSecretOrPromptHits=0`, `ConsoleLogsInSrc=0`.
+1. Point to [`TEST_EXECUTION_RECORD.md`](TEST_EXECUTION_RECORD.md) & [`AI_EVAL_RECORD.md`](AI_EVAL_RECORD.md): **`10/10` test files / `116/116` Vitest tests passed**, `0` lint/TS/`npm audit --omit=dev` vulnerabilities, `next build` passed, and `STATIC_MAPS=0`, `BUNDLE_SECRET_HITS=0`, `CONSOLE_LOGS=0`, `XSS_SINKS=0`, `NEXT_PUBLIC_SECRETS=0`.
 2. Summarize optional P1 tabs: **Progress** (device-local weekly completion count only) and **Community** (**Explicitly Labeled Sample Aggregate Data** with zero backend writes).
 
 ---
@@ -66,10 +66,10 @@
 | Criterion | Verified Implementation & Test Evidence |
 |---|---|
 | **Problem Statement Alignment** | Alphabetical 10-city verified selector ([`localities.ts`](src/data/localities.ts)) with Delhi NCR 8-locality `locality_grid` vs 9 `city_grid` aggregates + one-time GPS matching ([`location.ts`](src/lib/location.ts)), profile-aware 3–5 action selector ([`rules.ts`](src/lib/rules.ts)), verified official health guidance accordion ([`healthGuidance.ts`](src/data/healthGuidance.ts)), and separated exposure vs. deterministic emissions views. |
-| **Code Quality** | Strict TypeScript contracts ([`hawasaathi.ts`](src/types/hawasaathi.ts)), dedicated IST datetime parser/formatter ([`datetime.ts`](src/lib/datetime.ts)), isolated dual-scale Open-Meteo/CPCB adapter ([`aqi.ts`](src/lib/aqi.ts)), bounded AI validator ([`assistant.ts`](src/lib/assistant.ts)), and centralized design tokens ([`globals.css`](src/app/globals.css)). |
-| **Security & Privacy** | Server-only env validation rejecting secret-bearing URLs ([`env.ts`](src/lib/env.ts)), CSP/HSTS/COOP/CORP/X-Frame/`Permissions-Policy: geolocation=(self), camera=(), microphone=()` & `productionBrowserSourceMaps: false` ([`next.config.ts`](next.config.ts)), same-origin `403`, `16 KB` body limit ([`requestValidation.ts`](src/lib/requestValidation.ts)), `2,000`-bucket capped rate limiter ([`rateLimit.ts`](src/lib/rateLimit.ts)), CPCB `sanitizeSafeExternalUrl()`, memory-only `respiratory_sensitive`, transient-only GPS coords, `ConsoleLogsInSrc=0`, `SourceMapsInStatic=0`, `BundleSecretOrPromptHits=0`, `npm audit --omit=dev` (`0` vulnerabilities). |
-| **Efficiency** | 5-min AQI TTL cache + 60-min stale fallback + `5000ms` timeout + `30s` 429/5xx circuit breaker partitioned by provider/city/locality/index/tier ([`aqi.ts`](src/lib/aqi.ts)); zero LLM calls for rules/greetings/emissions math; `8000ms` Gemini timeout (`clearTimeout` cleanup) + deterministic fallback (`<= 300` tokens); full `112`-test suite ran in `~5.5s`. |
-| **Testing** | Executed commands ([`TEST_EXECUTION_RECORD.md`](TEST_EXECUTION_RECORD.md)): `npm test` `10/10` files / `112/112` tests (`rules`: 10, `aqi`: 19, `storage`: 5, `location`: 6, `assistant`: 13, `env`: 4, `ai-eval`: 20 [`E-001`–`E-020`], `OfficialHealthGuidanceSection`: 4, `api-routes`: 17, `HawaSaathiApp`: 14), `npm run lint` (`0`), `npx tsc --noEmit` (`0`), `npm run build` (`next build`), plus `:3012` live Chromium E2E across `1280x900`, `360x800`, and `320x640`. |
+| **Code Quality** | Strict TypeScript contracts ([`hawasaathi.ts`](src/types/hawasaathi.ts)), single-source emission factor constant (`EMISSION_FACTORS_KG_PER_KM` in [`rules.ts`](src/lib/rules.ts)), dedicated IST datetime formatter ([`datetime.ts`](src/lib/datetime.ts)), modularized AQI & assistant helpers ([`aqiNormalization.ts`](src/lib/aqiNormalization.ts), [`aqiStates.ts`](src/lib/aqiStates.ts), [`assistantGuards.ts`](src/lib/assistantGuards.ts), [`assistantFallbacks.ts`](src/lib/assistantFallbacks.ts)), modular UI sections in `src/components/hawasaathi/`, and centralized design tokens ([`globals.css`](src/app/globals.css)). |
+| **Security & Privacy** | Server-only env validation rejecting secret-bearing URLs ([`env.ts`](src/lib/env.ts)), CSP/HSTS/COOP/CORP/X-Frame/`Permissions-Policy: geolocation=(self), camera=(), microphone=()` & `productionBrowserSourceMaps: false` ([`next.config.ts`](next.config.ts)), same-origin `403`, `16 KB` body limit ([`requestValidation.ts`](src/lib/requestValidation.ts)), `2,000`-bucket capped rate limiter ([`rateLimit.ts`](src/lib/rateLimit.ts)), CPCB `sanitizeSafeExternalUrl()`, memory-only `respiratory_sensitive`, transient-only GPS coords, `CONSOLE_LOGS=0`, `STATIC_MAPS=0`, `BUNDLE_SECRET_HITS=0`, `npm audit --omit=dev` (`0` vulnerabilities). |
+| **Efficiency** | 5-min AQI TTL cache + 60-min stale fallback + `5000ms` timeout + `30s` 429/5xx circuit breaker partitioned by provider/city/locality/index/tier ([`aqi.ts`](src/lib/aqi.ts)); zero LLM calls for rules/greetings/emissions math; `8000ms` Gemini timeout (`clearTimeout` cleanup), `thinkingConfig: { thinkingBudget: 0 }` + `responseMimeType: 'application/json'`, and deterministic fallback (`<= 300` tokens); full `116`-test suite ran in `5.63s`. |
+| **Testing** | Executed commands ([`TEST_EXECUTION_RECORD.md`](TEST_EXECUTION_RECORD.md)): `npm test` `10/10` files / `116/116` tests (`rules`: 11, `aqi`: 19, `storage`: 5, `location`: 6, `assistant`: 14, `env`: 5, `ai-eval`: 21 [`E-001`–`E-021`], `OfficialHealthGuidanceSection`: 4, `api-routes`: 17, `HawaSaathiApp`: 14), `npm run lint` (`0`), `npx tsc --noEmit` (`0`), `npm audit --omit=dev` (`0`), `npm run build` (`next build`), CI workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), plus responsive browser E2E QA. |
 | **Accessibility** | EN/HI bilingual UI ([`i18n.ts`](src/lib/i18n.ts)), System/Light/Dark themes, `prefers-reduced-transparency` + `reduce-glass` toggle, keyboard `Tab` Skip link / guidance `Enter`+`Space` accordion / dialog `Escape` focus return, `aria-live="polite"`, and `320×640` / `360×800` zero-overflow mobile QA. |
 
 ---
@@ -82,8 +82,8 @@ Checked via web search against `https://promptwars.in` and linked Hack2Skill / U
 |---|---|---|
 | **Use of Google Antigravity** | **Verified (Compliant)** | `promptwars.in` guidelines/FAQ require building with **Google Antigravity**. HawaSaathi was engineered and verified using Google Antigravity. |
 | **Participation Eligibility** | **Verified (User Responsibility)** | Individual participation (18+ in India; solo builders). Confirm your logged-in portal account profile before submission. |
-| **Technical Submission: Source Code** | **Not Yet Pushed (Ready Locally)** | Requires a public repository URL (e.g., GitHub). Code is complete and verified locally, but `.git` / remote repo push has not been executed yet. |
-| **Technical Submission: Working Live Preview** | **Not Deployed (Verified Locally on `:3012`)** | Mandatory public live preview URL for evaluation/leaderboard ranking. Production build passed and was smoke-tested locally on `http://localhost:3012`; cloud deploy awaits explicit authorization & host account selection. |
+| **Technical Submission: Source Code** | **Published on GitHub** | Public repository: [`https://github.com/meoxx009/HawaSaathi`](https://github.com/meoxx009/HawaSaathi) with GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). |
+| **Technical Submission: Working Live Preview** | **Deployed on Vercel** | Live production SSR deployment at [https://hawasaathi-one.vercel.app/](https://hawasaathi-one.vercel.app/) serving live Open-Meteo `US EPA AQI` + forecast data (`CPCB India NAQI` remains `Unavailable` / external links provided). |
 | **Narrative Component: Technical Blog/Article + LinkedIn Post** | **Required (Not Yet Published)** | Requires both a build-in-public LinkedIn post and technical blog/article sharing architecture, prompt strategy, Google Antigravity workflow, and live preview URL. |
 | **Active Cycle Deadline & Exact Form Fields** | **Portal Check Needed** | Portal FAQ notes recurring sprint cycles (~14 days); exact current submission cutoff and Hack2Skill portal form fields must be verified directly in your logged-in event portal. |
 
@@ -97,12 +97,12 @@ Checked via web search against `https://promptwars.in` and linked Hack2Skill / U
 - [x] Privacy-preserving `"Use my location"` one-time lookup discarding raw coordinates immediately and preserving manual search on denial/out-of-range/timeout.
 - [x] `Family / child` vs `Daily commuter` contrasting plans on identical AQI, modal `Why & Limits` (`Escape` return), and `IN-GHGP-v1.0` emissions / `"Estimate unavailable"`.
 - [x] Bounded assistant (`"hiii"`, city status, action explanation, official health guidance summary, medical/injection/prompt-leak refusals, `CONSOLE_LOGS=0`) + default-collapsed **Official health guidance** accordion (`4` HTTP-`200` verified WHO & MoHFW/NCDC docs).
-- [x] Distinct `Live`, `Stale`, `Unavailable`, and `Sample` states in EN and HI; Dark/Light/`reduce-glass`; `360×800` & `320×640` zero-overflow; `112/112` Vitest tests, `eslint`, `tsc`, `npm audit --omit=dev`, `next build`, and `.next/static` scans passing.
+- [x] Distinct `Live`, `Stale`, `Unavailable`, and `Sample` states in EN and HI; Dark/Light/`reduce-glass`; `360×800` & `320×640` zero-overflow; `116/116` Vitest tests, `eslint`, `tsc`, `npm audit --omit=dev`, `next build`, and `.next/static` scans passing.
+- [x] Public GitHub repository ([`meoxx009/HawaSaathi`](https://github.com/meoxx009/HawaSaathi)) & live Vercel SSR production deployment ([`https://hawasaathi-one.vercel.app/`](https://hawasaathi-one.vercel.app/)).
 
 ### Not Verified / Pending Submission Actions
-- [ ] **Public Cloud Hosting Deployment & Live HTTPS Preview Smoke Test** (not deployed externally without explicit authorization; app requires SSR-capable Node/Next.js hosting, not static-only CDN export).
-- [ ] **Public Code Push** (local Git repository initialized on `main` targeting `https://github.com/meoxx009/HawaSaathi.git`; awaiting explicit user confirmation to push).
-- [ ] **Server API Keys (`GENAI_API_KEY`, paid `AQI_PROVIDER_API_KEY` if commercial, optional official CPCB/OGD key)** (unset locally; Gemini runs via deterministic fallback live unless server key is set).
+- [ ] **Integrated Live CPCB NAQI Feed** (`Unavailable` without an official API key/endpoint; external official CPCB links provided instead).
+- [ ] **Local Machine Live Gemini Key** (`.env.local` keeps secret values empty by default; automated unit/eval tests mock `@google/genai`, while production uses Vercel server env config).
 - [ ] **Published Technical Article/Blog, LinkedIn Build-in-Public Post & Logged-in Portal Deadline Check**.
 - [ ] **Hardware Screen-Reader Audio Pass (`NVDA`/`JAWS`/`VoiceOver`) & External Clinical/Bilingual Editorial Sign-Off**.
 

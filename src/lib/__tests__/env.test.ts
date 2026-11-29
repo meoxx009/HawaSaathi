@@ -172,4 +172,15 @@ describe('server env configuration & safe health endpoint', () => {
     expect(planJson.actions.length).toBeGreaterThanOrEqual(1);
     expect(JSON.stringify(planJson)).not.toContain(urlCanary);
   });
+
+  it('resolves valid GEMINI_API_KEY even when GENAI_API_KEY contains a placeholder', () => {
+    const geminiCanary = 'CANARY_GEMINI_ALIAS_KEY_9911';
+    process.env.GENAI_API_KEY = 'replace-with-your-server-genai-key';
+    process.env.GEMINI_API_KEY = geminiCanary;
+
+    const cfg = getServerConfig();
+    expect(cfg.assistantConfigured).toBe(true);
+    expect(cfg.genaiApiKey).toBe(geminiCanary);
+    expect(cfg.configWarnings).not.toContain('INVALID_GENAI_API_KEY');
+  });
 });

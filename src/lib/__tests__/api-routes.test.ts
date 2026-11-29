@@ -296,6 +296,21 @@ describe('API route integration & security contracts', () => {
     const okRes = await postDailyPlan(sameOriginPlan);
     expect(okRes.status).toBe(200);
     expect(okRes.headers.get('cache-control')).toBe('no-store');
+
+    const loopbackHostMatchPlan = new NextRequest('http://localhost:3000/api/daily-plan', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Host: '127.0.0.1:3000',
+        Origin: 'http://127.0.0.1:3000',
+      },
+      body: JSON.stringify({
+        localityId: 'anand-vihar',
+        profile: 'general',
+        dataMode: 'sample_severe',
+      }),
+    });
+    expect((await postDailyPlan(loopbackHostMatchPlan)).status).toBe(200);
   });
 
   it('GET /api/aqi validates locality and enforces Cache-Control: no-store', async () => {

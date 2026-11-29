@@ -21,6 +21,16 @@ export interface EmissionFactorSet {
  * Reference basis: India GHG Program (WRI India / CII / TERI) road transport
  * & urban transit planning benchmarks (operational tailpipe/grid CO2e only).
  */
+export const EMISSION_FACTORS_KG_PER_KM: Record<CommuteMode, number | null> = {
+  none: null,
+  car_petrol: 0.192,
+  car_diesel: 0.171,
+  two_wheeler: 0.072,
+  bus: 0.045,
+  metro: 0.029,
+  walk_cycle: 0,
+};
+
 export const DEFAULT_EMISSION_FACTOR_SET: EmissionFactorSet = {
   version: 'IN-GHGP-v1.0',
   source: {
@@ -31,25 +41,7 @@ export const DEFAULT_EMISSION_FACTOR_SET: EmissionFactorSet = {
     en: 'Daily round-trip operational tailpipe/grid CO2e per passenger-km; excludes vehicle manufacturing and indirect lifecycle emissions.',
     hi: 'दैनिक आना-जाना परिचालन टेलपाइप/ग्रिड CO2e प्रति यात्री-किमी; इसमें वाहन निर्माण उत्सर्जन शामिल नहीं है।',
   },
-  factorsKgPerPkm: {
-    none: null,
-    car_petrol: 0.192,
-    car_diesel: 0.171,
-    two_wheeler: 0.072,
-    bus: 0.045,
-    metro: 0.029,
-    walk_cycle: 0,
-  },
-};
-
-export const EMISSION_FACTORS_KG_PER_KM: Record<CommuteMode, number | null> = {
-  none: null,
-  car_petrol: 0.192,
-  car_diesel: 0.171,
-  two_wheeler: 0.072,
-  bus: 0.045,
-  metro: 0.029,
-  walk_cycle: 0,
+  factorsKgPerPkm: EMISSION_FACTORS_KG_PER_KM,
 };
 
 /**

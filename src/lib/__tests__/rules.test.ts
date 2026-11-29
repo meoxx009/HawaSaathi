@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   DEFAULT_EMISSION_FACTOR_SET,
+  EMISSION_FACTORS_KG_PER_KM,
   EmissionFactorSet,
   buildDailyPlan,
   calculateTravelEmissions,
@@ -202,5 +203,11 @@ describe('ACTION_CATALOGUE safety & traceability', () => {
       const combinedEn = `${action.title.en} ${action.summary.en} ${action.reason.en}`;
       expect(prohibited.test(combinedEn)).toBe(false);
     }
+  });
+
+  it('uses a single shared source of truth for IN-GHGP-v1.0 emission factors', () => {
+    expect(DEFAULT_EMISSION_FACTOR_SET.factorsKgPerPkm).toBe(
+      EMISSION_FACTORS_KG_PER_KM
+    );
   });
 });

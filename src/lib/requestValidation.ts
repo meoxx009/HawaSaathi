@@ -33,8 +33,24 @@ export function isSameOriginRequest(request: NextRequest): boolean {
     return true;
   }
   try {
-    const requestOrigin = new URL(request.url).origin;
-    const allowedOrigins = new Set<string>([requestOrigin]);
+    const parsedRequestUrl = new URL(request.url);
+    const allowedOrigins = new Set<string>([parsedRequestUrl.origin]);
+
+    const hostHeader = request.headers.get('host')?.trim();
+    if (hostHeader && !/[\s/?#@\\]/.test(hostHeader)) {
+      allowedOrigins.add(
+        new URL(`${parsedRequestUrl.protocol}//${hostHeader}`).origin
+      );
+      const forwardedProto = request.headers
+        .get('x-forwarded-proto')
+        ?.split(',')[0]
+        ?.trim()
+        .toLowerCase();
+      if (forwardedProto === 'https' || forwardedProto === 'http') {
+        allowedOrigins.add(new URL(`${forwardedProto}://${hostHeader}`).origin);
+      }
+    }
+
     const { appPublicOrigin } = getServerConfig();
     if (appPublicOrigin) {
       allowedOrigins.add(appPublicOrigin);
