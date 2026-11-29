@@ -4,6 +4,7 @@
 
 **Privacy-First, Bilingual Air-Quality Daily Action Companion for Indian Cities**
 
+[![Live App](https://img.shields.io/badge/Live_App-Vercel-187447?style=flat-square&logo=vercel&logoColor=white)](https://hawasaathi-one.vercel.app/)
 [![Next.js 16.4.6](https://img.shields.io/badge/Next.js-16.4.6-182123?style=flat-square&logo=nextdotjs&logoColor=white)](package.json)
 [![React 19.3.0](https://img.shields.io/badge/React-19.3.0-182123?style=flat-square&logo=react&logoColor=61DAFB)](package.json)
 [![TypeScript 5.9.3](https://img.shields.io/badge/TypeScript-5.9.3-315f60?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
@@ -11,6 +12,7 @@
 
 Translate verified regional air-quality readings into a calm, bilingual daily action plan — without user accounts, stored GPS coordinates, merged AQI scales, or medical claims.
 
+**[Live App](https://hawasaathi-one.vercel.app/)** •
 [Walkthrough](#live-product-walkthrough) •
 [How It Works](#how-it-works) •
 [Capabilities](#key-capabilities) •
@@ -47,6 +49,8 @@ Urban air-quality portals often leave residents with two weak choices: raw index
 ---
 
 ## Live Product Walkthrough
+
+**Live Deployed App:** [https://hawasaathi-one.vercel.app/](https://hawasaathi-one.vercel.app/)
 
 The animation below is captured directly from a local production build (`next start`) running against the verified endpoints and deterministic fallback assistant:
 
