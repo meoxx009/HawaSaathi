@@ -270,7 +270,7 @@ npm run test:watch
 As recorded in [`TEST_EXECUTION_RECORD.md`](TEST_EXECUTION_RECORD.md) and [`AI_EVAL_RECORD.md`](AI_EVAL_RECORD.md) and verified in this repository:
 - **`npm run lint`:** `0` errors / `0` warnings.
 - **`npx tsc --noEmit`:** `0` TypeScript errors.
-- **`npm test`:** **`10` test files / `112` tests passing** (`location`, `storage`, `rules`, `aqi`, `env`, `assistant`, `ai-eval` `E-001`–`E-020`, `OfficialHealthGuidanceSection`, `api-routes`, and `HawaSaathiApp` accessibility/city-sync tests).
+- **`npm test`:** **`10` test files / `116` tests passing** (`location`, `storage`, `rules`, `aqi`, `env`, `assistant`, `ai-eval` `E-001`–`E-021`, `OfficialHealthGuidanceSection`, `api-routes`, and `HawaSaathiApp` accessibility/city-sync tests). Automated via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on pull requests and pushes to `main`.
 - **`npm run build`:** Clean production compilation for `/`, `/_not-found`, `/api/air-status`, `/api/aqi`, `/api/assistant`, `/api/assistant/ask`, `/api/daily-plan`, and `/api/health`, with `0` source maps and `0` secrets/canaries in `.next/static/`.
 
 ---
