@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies from lockfile
         run: npm ci
 
+      - name: Generate Next.js route types
+        run: npx next typegen
+
       - name: Run ESLint
         run: npm run lint
 
