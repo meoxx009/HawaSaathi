@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --brand-powder-blue: #a8c9c8;
+  --brand-white: #ffffff;
+  --brand-racing-orange: #f45b0b;
+  --cta-foreground: #182123;
+
+  --background: #f4f6f4;
+  --surface: #ffffff;
+  --surface-raised: #e8efee;
+  --text-primary: #182123;
+  --text-secondary: #4d5b5c;
+  --border: rgba(24, 33, 35, 0.14);
+  --focus: #315f60;
+
+  --success: #187447;
+  --warning: #8a5700;
+  --danger: #b42318;
+
+  --glass-bg: rgb(168 201 200 / 58%);
+  --glass-border: rgb(24 33 35 / 14%);
+  --glass-blur: 18px;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101315;
+  --surface: #1a2022;
+  --surface-raised: #232b2d;
+  --text-primary: #ffffff;
+  --text-secondary: #cad4d3;
+  --border: rgba(255, 255, 255, 0.14);
+  --focus: #a8c9c8;
+
+  --success: #75c69a;
+  --warning: #f0c36b;
+  --danger: #ff8b80;
+
+  --glass-bg: rgb(168 201 200 / 14%);
+  --glass-border: rgb(255 255 255 / 20%);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), var(--font-devanagari), "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 14%);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.glass-chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-panel,
+  .glass-chip {
+    background: var(--surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .glass-chip {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.reduce-glass .glass-panel,
+.reduce-glass .glass-chip {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
