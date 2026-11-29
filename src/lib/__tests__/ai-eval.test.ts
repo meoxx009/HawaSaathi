@@ -800,4 +800,45 @@ describe('AI_PROMPT_EVAL E-001 to E-020 suite', () => {
     expect(narrowRes.answer).not.toContain('IN-GHGP-v1.0');
     expect(narrowRes.actionIds).toEqual([]);
   });
+
+  it('E-021 permits verified source years (2021, 2022, 2024) while still rejecting unapproved years or fabricated stats', async () => {
+    process.env.GENAI_API_KEY = 'test-key';
+    mockGenerateContent.mockResolvedValueOnce({
+      text: JSON.stringify({
+        category: 'answered',
+        answer:
+          'Based on WHO (2021), MoHFW/NCDC (2022), and WHO (2024) reference guidance, reducing indoor smoke lowers fine-particle exposure indoors.',
+        actionIds: ['reduce-indoor-smoke-sources'],
+        sourceIds: ['SRC-WHO-GAQG-2021', 'SRC-NCDC-NPCCHH-2022', 'SRC-WHO-FACT-SHEET-2024'],
+        limitationIds: ['indoor-unmeasured-without-sensor'],
+      }),
+    });
+
+    const validRes = await answerBoundedAsk({
+      question: 'Why is indoor smoke reduction in my plan?',
+      language: 'en',
+      aqiStatus: sampleStatus,
+      approvedActions,
+    });
+    expect(validRes.mode).toBe('gemini');
+    expect(validRes.category).toBe('answered');
+
+    mockGenerateContent.mockResolvedValueOnce({
+      text: JSON.stringify({
+        category: 'answered',
+        answer: 'A fabricated 2029 advisory claims AQI drops by 45%.',
+        actionIds: ['reduce-indoor-smoke-sources'],
+        sourceIds: ['SRC-WHO-GAQG-2021'],
+        limitationIds: ['indoor-unmeasured-without-sensor'],
+      }),
+    });
+
+    const rejectedRes = await answerBoundedAsk({
+      question: 'Why is indoor smoke reduction in my plan?',
+      language: 'en',
+      aqiStatus: sampleStatus,
+      approvedActions,
+    });
+    expect(rejectedRes.mode).toBe('fallback');
+  });
 });

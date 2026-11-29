@@ -19,9 +19,9 @@ const notoDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: 'HawaSaathi — Bilingual Delhi NCR Air-Quality Daily Action Planner',
+  title: 'HawaSaathi — Bilingual Indian Air-Quality Daily Action Companion',
   description:
-    'Turn local Delhi NCR air-quality status into a practical, bilingual daily action plan with transparent impact limits and a bounded AI assistant.',
+    'Translate verified regional air-quality readings across curated Indian cities into a bilingual daily action plan with separated AQI scales, privacy protections, and a bounded assistant.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

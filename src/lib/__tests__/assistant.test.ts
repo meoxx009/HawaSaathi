@@ -343,4 +343,34 @@ describe('assistant safety & privacy boundaries', () => {
       mumbaiSources.find((s) => s.id === 'aqi-source-current')?.title
     ).toContain('Mumbai');
   });
+
+  it('requests JSON MIME output with zero thinking budget and permits verified citation years from approved sources', async () => {
+    process.env.GENAI_API_KEY = 'test-server-key';
+    mockGenerateContent.mockResolvedValueOnce({
+      text: JSON.stringify({
+        category: 'answered',
+        answer:
+          'This step aligns with WHO Global Air Quality Guidelines (2021) and MoHFW/NCDC (2022) source-reduction advice; outdoor readings do not measure indoor air.',
+        actionIds: ['reduce-indoor-smoke-sources'],
+        sourceIds: ['SRC-WHO-GAQG-2021', 'SRC-NCDC-NPCCHH-2022'],
+        limitationIds: ['indoor-unmeasured-without-sensor'],
+      }),
+    });
+
+    const res = await answerBoundedAsk({
+      question: 'Why is indoor smoke reduction in my plan?',
+      language: 'en',
+      aqiStatus: status,
+      approvedActions,
+    });
+
+    expect(res.mode).toBe('gemini');
+    expect(res.category).toBe('answered');
+    expect(mockGenerateContent).toHaveBeenCalledTimes(1);
+    const callArg = mockGenerateContent.mock.calls[0]?.[0] as {
+      config?: { responseMimeType?: string; thinkingConfig?: { thinkingBudget?: number } };
+    };
+    expect(callArg?.config?.responseMimeType).toBe('application/json');
+    expect(callArg?.config?.thinkingConfig).toEqual({ thinkingBudget: 0 });
+  });
 });
